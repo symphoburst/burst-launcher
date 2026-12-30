@@ -1,0 +1,167 @@
+PROJECT BURST - player guide
+============================
+
+PROJECT BURST lets you play your own copy of the DMM version of the game again, offline, as the game's offline
+version 9.0: your story, gallery, music and characters on the DMM client (version 8.4.0) with a small plugin. The
+kit holds no game files: you bring the client, the game's asset files and your DMM data folder. The kit only
+reads them, with one exception: it adds one file, winhttp.dll, to your client folder.
+
+
+What you need
+-------------
+- Windows 10 or 11, 64-bit.
+- Python 3.12 or later, 64-bit, from https://www.python.org (the normal installer, with Tk, which is its default; its "py" launcher is enough,
+  "Add to PATH" is not needed). The Microsoft Store version is not used.
+- Your DMM client folder of version 8.4.0 (the folder with DMM_Symphogear.exe), as it was installed. The launcher
+  checks it against the known original (key files by SHA-1, every other
+  listed file by size: about 2 seconds) and refuses any other version, also one that is already patched.
+- Your asset folder (resource.sgxd-kingpawn.jp, or the folder above it): the game's downloaded data. Incomplete
+  sets work; missing files are simply missing in the game.
+- Your DMM database folder: %USERPROFILE%\AppData\LocalLow\PokelaboInc\DMM_Symphogear (or the same folder from
+  a backup). It holds the game's master tables and your DMM save. Only read.
+- Optional: your 9.0 Android data (jp.co.pokelabo.sgxd\files), for your Android save. Only read.
+- Internet for the setup, once each: the launcher's other parts (plugin, save tools, English; about 40 MB from this
+  project's release pages on github.com, if they are not in your zip), one small Python package from pypi.org, and at
+  the first start of the game Unity's base libraries (BepInEx, the plugin loader, downloads them). After that the game
+  runs without internet. The launcher goes online only when you press a button that needs it, never by itself.
+
+
+Install
+-------
+1. Unpack the zip into a new, empty folder of its own with room to spare (for example C:\Games\BURST). Not into
+   Program Files. Spaces or an apostrophe in the folder's name are fine.
+2. Recommended: put your files into the kit's "game" folder, each into its own folder (a note in each says what
+   goes there). The launcher looks there first:
+     game\client\         your DMM client folder (the one with DMM_Symphogear.exe)
+     game\assets\         your asset folder (resource.sgxd-kingpawn.jp); several side by side are fine
+     game\dmm-data\       a copy of %USERPROFILE%\AppData\LocalLow\PokelaboInc\DMM_Symphogear
+     game\android-data\   optional: your 9.0 Android data (jp.co.pokelabo.sgxd\files)
+   Any other place works too: choose it on the Setup page. Files in game\ are deleted with the kit's folder.
+3. Double-click "Start Launcher.cmd". The launcher window opens (it may take a few seconds).
+4. Setup page: press "Quick Install". It does every step by itself (missing parts, Python, your folders, the setup, a
+   save, the English pack: a few minutes, internet once) and writes what it does into the log at the bottom. If something is
+   missing it stops and says what and where to put it; fix that and press Quick Install again. You can also do
+   each step yourself, or change a choice afterwards: Quick Install keeps your own choices.
+5. Play page: choose the language and press PLAY.
+After the setup, the kit's folder also has two shortcuts with the game's icon: "PROJECT BURST Launcher" and
+"PROJECT BURST Quick Start" (copy them to your desktop if you like).
+
+
+The launcher, page by page
+------------------------
+Status    What is there and whether each part's check passes. "Refresh" checks again.
+
+Setup     Quick Install: all of the steps below, plus a save (your Android save; else the save in your DMM data;
+             else a new player with everything unlocked)
+             and the English pack. One log for the whole page at the bottom: drag the bar above it to make it
+             bigger. Each step shows its state on the line under it.
+          Get the modules (only while parts are missing): downloads the launcher's other parts and checks them.
+          0. Python for the kit (once): "Set up Python" finds your Python, makes the kit's own copy in
+             python\ and installs the package it needs (about 20 seconds, internet).
+          1. Your DMM client folder: Browse, then "Check and save".
+          2. Your asset folder.
+          3. Your DMM database folder (found by itself in game\dmm-data, next to the client or in AppData).
+          4. Optional: your 9.0 Android data.
+          5. Set up PROJECT BURST: prepares BURST for your client. The only file added to your client folder
+             is winhttp.dll (the plugin loader); everything else stays in the kit's folder (lines\). If the Play page
+             says that files are missing (a virus scanner may have taken them), press it again: it puts them back.
+
+Saves     Your saves, each in a folder of its own inside the kit (saves\). "Add" makes one (about a minute):
+          your DMM save, your Android save, a new player with everything unlocked (named as you choose, no
+          tutorial), or an import of another save. Tick "Everything unlocked" to unlock all quests, cards, voices,
+          songs, dresses and titles in the new save. "Complete a copy" makes a new save from the selected one with
+          everything unlocked; the selected save stays as it is. Everything unlocked means also content whose files
+          or data are missing from your folders: it may cause errors in the game. Your folders and the save you
+          start from are only read, a new save is always made. "Choose" picks the save the game starts with.
+          Back up, Restore and Delete are there too; close the game first. The newest five of your own backups of a
+          save are kept: the launcher asks before a new one removes the oldest. To keep one for good, rename its folder
+          in saves\<version>\_backups\<save>\. Restore first backs up the save as it is now; of these automatic
+          backups the newest two are kept, apart from your own. A backup marked "damaged" is not complete and cannot be
+          restored. A deleted save that has backups stays in the list, so that Restore can bring it back.
+
+Language  The English pack: "Install" builds it from your own client and asset files (about 20 seconds;
+          the pack itself holds only the translations). Japanese needs nothing.
+          "Add ..." takes a pack of your own: a .zip, or the pack.json of a folder, also an edited copy of a pack that
+          came with the kit. Its menu texts are in ui\*.po, the story in story\. Then press Install and Use.
+          "New ..." makes an empty pack for a translation of your own, into any language: tables with every Japanese
+          text to fill in (packs\<name>\translate\) and a guide beside them, HOW TO TRANSLATE.txt. What you have not
+          translated stays Japanese. "Share ..." writes your pack as a zip for others.
+          "Edit ..." opens your pack in the Language Pack Editor, a window with every text beside its Japanese; save
+          there, then press Install here. It is an extra: "Get the editor" fetches it (internet, once).
+          "More packs ..." shows other versions of the English pack that can be downloaded (internet).
+          Without any pack the game can still be started in Japanese.
+
+Play      Choose the edition (BURST) and the language, then press PLAY. The first start takes about a minute
+          longer (BepInEx prepares its files, internet once). Stop ends the game. Only one game can run at a
+          time.
+
+Modules   Your own mods and experimental extras. "Add ..." takes a module's .zip or a BepInEx mod's .dll; it is
+          off until you switch it on. What is on is used from the next start of the game, what you switch off is
+          gone from it. Added modules are kept in custom\. A mod that you replace with
+          another file is switched off again. A game mod is program code: add only what you trust,
+          and if the game misbehaves, switch your mods off first.
+          Voice subtitles (experimental) are such a module too. They are not part of the kit: add their .zip here if
+          you have it. They are machine-made and not reviewed.
+
+Settings  Radio screen: opens the radio screen in the game.
+          Window: full screen or window, and the size. What you choose is used at every start; "As the game was
+          left" keeps what you last had.
+          Game options: the volumes of music, effects and voices, and mute.
+          They are the same options as in the game's own menu and are kept in the save, so each save has its own.
+          While the game runs, change them in the game. Everything here takes effect at the next start.
+
+
+Updates
+-------
+"Update" at the bottom left looks for new versions, and only when you press it (internet). If there are any, it
+downloads and installs them right away; a window shows what is new and how far it is, and Cancel stops it. If the
+launcher itself is new, it closes and opens again. Close the game first.
+- Your saves, settings, own language packs and own modules stay as they are.
+- If the download is cut off, nothing has changed: press Update again.
+- "Go back ..." appears after an update and brings back the versions from before it.
+- The English pack is built again when it needs it. After a new BepInEx the next start of the game takes about a
+  minute longer and may need internet once.
+- "tested with ..., you have ..." on the Language and Modules pages is only a note: it never stops a start.
+- If a new launcher does not open: wait half a minute and start it again, it then offers the one from before.
+- Without internet on this computer: put the zips from the release pages, unchanged, and the list burst.json into a
+  folder "updates" in the kit's folder, then press Update (or Quick Install).
+
+
+Quick start
+-----------
+After the first start from the launcher, "Quick Start.bat" starts the game without the window: with the edition and
+language of the last start, and with the save and language pack that are chosen now. If something is
+missing it says so and offers to open the launcher.
+
+
+What is never changed
+---------------------
+- Your client folder gets only winhttp.dll (recorded; removed again on Uninstall if unchanged, and from a client you
+  used before when you set up another one).
+- Your asset folders, your DMM database folder and your Android data are only read.
+- Nothing is written to AppData\LocalLow, and the launcher writes nothing to the Windows registry. The game's
+  engine itself keeps only its last window size and full screen and a start counter there. All
+  other settings and the saves live in the kit's folder.
+
+
+Uninstall
+---------
+1. Setup page: "Uninstall" removes BURST's files (lines\), the two shortcuts and the loader from your client
+   folder. Your saves stay.
+2. Copy saves\ somewhere if you want to keep your saves (and game\ if you keep your files there), then delete the
+   kit's folder.
+
+
+Files in the kit
+----------------
+Start Launcher.cmd  starts the launcher          kit.json    the parts in use (do not edit)
+Quick Start.bat     starts the game directly     config.json your choices (made by the launcher)
+launcher\           the launcher                 lines\      BURST's plugin files (made by Setup 5)
+modules\            the parts: saves, plugin,    saves\      your saves
+                    English pack                 packs\      the installed English pack
+python\             the kit's Python (Setup 0)   logs\       logs, for when something goes wrong
+game\               your files (recommended)     NOTICES.txt credits and licences
+updates\            downloads while they are fetched; empty otherwise
+kit.previous.json   the parts before the last update, for "Go back ..."
+launcher.old\       after an update of the launcher: the one before. If the new one does not open any more,
+                    delete the folder launcher and start again: the old one is used.

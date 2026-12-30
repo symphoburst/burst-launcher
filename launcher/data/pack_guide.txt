@@ -1,0 +1,94 @@
+HOW TO TRANSLATE THE GAME WITH THIS PACK
+========================================
+
+This folder is a language pack of your own. It works from the first minute: whatever you have not translated yet simply stays
+Japanese in the game. So translate a little, look at it in the game, and go on.
+
+
+IN SHORT
+--------
+1. Open a table in the folder "translate" and write into the column "translation".
+2. In the launcher, Language page: choose your pack, press Install, then Use.
+3. Start the game in EN. (The switch only knows JP and EN; EN means "the pack in use", whatever its language is.)
+Repeat 2 and 3 whenever you want to see your work. Close the game first.
+
+The easier way for step 1: "Edit ..." on the Language page opens your pack in the Language Pack Editor, a window with every text
+beside its Japanese, with checks, spell check and search. It is an extra: "Get the editor" fetches it. F1 in it shows a guide.
+It writes into the same tables, so you can change between the editor and the tables at any time.
+
+
+THE TABLES
+----------
+translate\menus.tsv    buttons, messages and hints. Start here: these are seen the most.
+translate\names.tsv    characters, voice actors and the speakers of the story
+translate\titles.tsv   chapters, scenes and help pages
+translate\cards.tsv    attacks, skills, memoria and gear forms
+translate\music.tsv    songs, their effects and who made them
+translate\story\       the story: one folder for each chapter, one table for each scene (MA1\MA1-1.tsv).
+                       "other" holds story files that belong to no scene of the list.
+
+Every table has the same five columns (the editor adds some of its own after them: leave those as they are):
+key           tells the launcher which text this is. Never change it.
+where         what kind of text it is, or who speaks
+japanese      the original
+reference     the text of the pack yours was made from, only to help you. It never gets into the game or into your pack.
+translation   YOUR TEXT. Empty = stays Japanese.
+You may sort the lines, or leave some out; the key is what counts.
+
+
+PROGRAMS
+--------
+The Language Pack Editor takes care of everything in this part by itself. Without it:
+Any text editor that can save UTF-8 works (Notepad++, VS Code, Windows' own editor): keep the tabs between the columns.
+In a spreadsheet program (LibreOffice, Excel): open the file with "tab" as the only separator, encoding "UTF-8", all columns as
+"text". Save it as text with tabs again (Excel: "Unicode text"), under the same name, not as .xlsx or .ods.
+In a text editor only: a text that is in quotation marks as a whole and has a comma or a semicolon in it loses these outer
+marks. Write such a text as """Hello, you.""" (three at each end) or use other marks, such as those of your language.
+
+
+RULES FOR THE TEXTS
+-------------------
+\n             a new line. Write it as these two signs. The story window has three lines of about 70 letters; a longer line
+               goes on on the next page by itself. (For a language without spaces between words, set the \n yourself.)
+<size=20>...</size>, <color=...>...</color>, <speed=0.5>   signs of the game. Keep them around the same words.
+{0}, {1}, %s, ％f％   the game puts a number or a name there. Keep every one of them.
+Spaces at the start or end of a menu text belong to it: keep them.
+A button is as wide as the Japanese needs. A longer text is made smaller, but short words look better.
+"program" in the column "where": a text inside the program itself. They work as the others do.
+
+Letters: Japanese and plain Latin letters are in the game's own font, and so are the German ones (seen in the game). Others are not
+tried yet: look at a few lines with all your special letters in the game before you translate much.
+
+
+TEXTS THAT ARE IN NO TABLE
+--------------------------
+You found a Japanese text in the game that is not listed? Add a line with an empty key:
+   where: menu (menus.tsv); name, cv or label (names.tsv: a character, a voice actor, a speaker of the story);
+          title, effect or credit (music.tsv); attack, skill, memoria or form (cards.tsv)
+   japanese: exactly as the game has it (\n for a new line), translation: your text.
+Some texts are pictures; those cannot be translated with a pack.
+
+
+OTHER FILES YOU MAY EDIT
+------------------------
+pack.json                  "version": raise it when you give out a new one. "languageName" and "author" as well.
+                           Leave "language" at "en": it is the name of the switch, not of your language.
+texts\credits_header.txt   your part of the credits. {story} becomes the line about the story.
+texts\popups\en\           your own Terms and Privacy texts: make the folder "en" and copy a file from texts\popups into it.
+Leave the rest alone: Install fills ui\, db\ and story\ from your tables.
+
+
+GIVING IT TO OTHERS
+-------------------
+Language page, "Share ...": writes a zip that others add with "Add ...". It holds your translation only. The folder "translate"
+stays out of it, because it holds the game's whole Japanese story: never pass that folder on.
+Only share what you wrote yourself or may use. If you copied lines from another translation, ask its makers and name them.
+Keep a copy of the folder "translate" somewhere safe. It is your work, and the only place it is in.
+
+
+WHEN SOMETHING IS WRONG
+-----------------------
+The box at the bottom of the Language page says what Install did: how much is translated, and which lines it could not use.
+"are not used, their key ..."    the key was changed. Take it from a fresh pack (New ..., with another short name).
+"must name the columns"          the file was saved in another form: see PROGRAMS.
+"left Japanese"                  your game files have another version of this line than the pack was made with.

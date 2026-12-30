@@ -1,0 +1,3 @@
+Optional: put your 9.0 Android data here (jp.co.pokelabo.sgxd\files, or the package folder). It adds the 9.0 rows and the Android save. The launcher (Setup 4, Quick Install) looks here first. Only read.
+
+If you delete the kit's folder, what you put here is deleted with it.

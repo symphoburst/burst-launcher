@@ -1,0 +1,3 @@
+Put your DMM client folder here: the folder with DMM_Symphogear.exe (the original 8.4.0 client), or the folder itself with everything in it. The launcher (Setup 1, Quick Install) looks here first. Nothing in it is ever changed except one added file, winhttp.dll.
+
+If you delete the kit's folder, what you put here is deleted with it.

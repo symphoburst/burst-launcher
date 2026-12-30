@@ -1,0 +1,3 @@
+{ "file": "native-port/tools/BepInEx-IL2CPP-win-x64-6.0.0-pre.2.zip", "version": "6.0.0-pre.2 (IL2CPP, win-x64)", "size": 34146254,
+  "sha256": "616ec7eb06cf11b2a0000e8fcef04d1b12bb58e84a2e0bdac9523234fc193ceb",
+  "source": "official BepInEx release asset; same pin as native-port tools.lock; license LGPL-2.1 (licence file goes with the module)" }

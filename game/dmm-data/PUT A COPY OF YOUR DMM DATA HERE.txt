@@ -1,0 +1,3 @@
+Put a copy of your DMM database folder here: %USERPROFILE%\AppData\LocalLow\PokelaboInc\DMM_Symphogear (the game's master tables and your DMM save). The launcher (Setup 3, Quick Install) looks here first, then next to the client and in AppData. Only read.
+
+If you delete the kit's folder, what you put here is deleted with it.

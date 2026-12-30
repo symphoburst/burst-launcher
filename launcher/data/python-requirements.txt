@@ -1,0 +1,8 @@
+# The Python packages every edition's modules need on the player's computer (plan D17). What only one edition needs is in
+# data\line-<line>\python-requirements.txt. engine\pyenv.py runs
+#   python -m pip install --require-hashes --only-binary=:all: --no-deps -r <each of them>
+# Hashes: the Windows 64-bit wheels for CPython 3.12 and later, as pypi.org lists them (read 2026-12-19). Versions as
+# native-port's venv pins them (requirements.txt there).
+pycryptodome==4.7.0 \
+    --hash=sha256:6e724e75e16c2cfbeec19bd065d0d9bdc8d7f25b14ed016b9e1abc988ed96d58 \
+    --hash=sha256:505971f9cb31c39b8da797e7e592998283cbfeefb5968b9ba6b5ad714ee8c324

@@ -1,0 +1,23 @@
+PROJECT BURST - notices
+=======================
+
+PROJECT BURST is a fan project. It contains no game files: the game client, its assets and its data come from
+the player's own installation and are only read.
+
+Parts of the kit (modules\, versions in kit.json):
+
+  save-data        saves and game-data sets                         our own code (MIT)
+  plugin-90        the BURST plugin and the English builder         our own code (MIT), plus third-party software:
+                   BepInEx, the .NET runtime and others, unchanged. See
+                   modules\plugin-90\<version>\THIRD_PARTY_NOTICES.txt and its licences\ folder.
+  xdu-lang-en      the English language pack                        translations by their authors: the
+                   official English release's text and fan translations; the credits are in the launcher's
+                   Language page and in the pack's story\sources.tsv.
+  launcher\        the launcher (PowerShell and Python/Tk)          our own code (MIT)
+
+Python package installed by Setup 0 from pypi.org (not part of the kit):
+
+  pycryptodome 4.7.0    https://pypi.org/project/pycryptodome/   BSD-2-Clause (some parts public domain)
+
+PROJECT BURST's own code (the launcher, and in the modules our scripts and plugin) is under the MIT licence:
+LICENSE.txt in this folder. The language pack's texts are not ours and not under it: they stay their authors'.

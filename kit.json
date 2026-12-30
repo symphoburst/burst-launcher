@@ -1,0 +1,32 @@
+{
+    "mode": "kit",
+    "kit": "PROJECT BURST",
+    "edition": "BURST",
+    "version": "0.4.6",
+    "launcher": {
+        "commit": "87de97958bca"
+    },
+    "python": {
+        "min": "3.12"
+    },
+    "modules": [],
+    "saveData": "save-data",
+    "packs": [],
+    "lines": [
+        {
+            "id": "line-90",
+            "name": "BURST",
+            "plugin": "plugin-90",
+            "line": "9.0",
+            "edition": "BURST",
+            "quickSaves": [
+                "v9",
+                "dmm",
+                "made"
+            ]
+        }
+    ],
+    "custom": [],
+    "updateUrl": "https://raw.githubusercontent.com/symphoburst/burst-launcher/main/updates/burst.json",
+    "updateNumber": 0
+}

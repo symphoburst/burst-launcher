@@ -1,0 +1,12 @@
+{
+    "id": "launcher",
+    "version": "0.4.6",
+    "edition": "BURST",
+    "top": {
+        "LICENSE.txt": "4e601b4b881e6e028f408379159992ae651591d72821c4a75a6a44d693a13cba",
+        "NOTICES.txt": "01191bbc5fb6fbe06bf738fe23e41fa00247835c9e80c33182093a7f39fff926",
+        "PLAYER_GUIDE.txt": "6211da6b73eb7ef312eda1b18d1ff5ffd64dee47eb9959d4076036aeb66182eb",
+        "Quick Start.bat": "79804b55ea762856f30f22869345870b49cf7170bcb2534c19c0079e0262d25e",
+        "Start Launcher.cmd": "280e0fe408af71f65632856d5881333914745eece744bf3c8637456b0223d65c"
+    }
+}
