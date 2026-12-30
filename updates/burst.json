@@ -1,0 +1,49 @@
+{
+  "form": 1,
+  "edition": "BURST",
+  "number": 1,
+  "date": "2026-12-31",
+  "notes": "First public BURST release. Install the launcher, then use Setup to get the plugin, save tools, and English pack. The Language Pack Editor is optional.",
+  "page": "https://github.com/symphoburst/burst-launcher/releases/latest",
+  "launcher": {
+    "version": "0.4.6",
+    "url": "https://github.com/symphoburst/burst-launcher/releases/download/v0.4.6/launcher-0.4.6.zip",
+    "sha256": "c4f7797cbdd2b7c6fb2ee38b489a401146c5448193cbde28f50dc0346c4cfd29",
+    "size": 137093
+  },
+  "modules": [
+    {
+      "id": "save-data",
+      "version": "0.4.8-burst",
+      "title": "Saves and game-data sets (save import, database texts)",
+      "url": "https://github.com/symphoburst/burst-save-data/releases/download/v0.4.8/save-data-0.4.8-burst.zip",
+      "sha256": "44c34f324006f360a926058ee0857b645df0b0899f6cccd0b03be891df3c3dad",
+      "size": 45206
+    },
+    {
+      "id": "plugin-90",
+      "version": "9.0.0-homebrew.9",
+      "title": "BURST: plugin, BepInEx and the English builder",
+      "url": "https://github.com/symphoburst/burst-plugin/releases/download/v9.0.0-homebrew.9/plugin-90-9.0.0-homebrew.9.zip",
+      "sha256": "478d8a43d78fb25711343c1e71d8ccd2e494e6425e5b515dd19a8c86dd41a6b3",
+      "size": 35431184
+    },
+    {
+      "id": "xdu-lang-en",
+      "version": "0.1.11",
+      "title": "English language pack (en): official, fan and reviewed subtitle translations",
+      "url": "https://github.com/symphoburst/burst-language-en/releases/download/v0.1.11/xdu-lang-en-0.1.11.zip",
+      "sha256": "27711600b2b16ed108f9d8cbf8efbec3b53d268cdb480f3d446ae743dcdabf3f",
+      "size": 5930015
+    },
+    {
+      "id": "burst-editor",
+      "version": "0.5.0",
+      "title": "Language Pack Editor (edit your own language packs)",
+      "url": "https://github.com/symphoburst/burst-editor/releases/download/v0.5.0/burst-editor-0.5.0.zip",
+      "sha256": "3c74f7df20c342723d53cb929fc209c6d7d07cbbf6909d039f31314eb897dd12",
+      "size": 139242,
+      "optional": true
+    }
+  ]
+}
