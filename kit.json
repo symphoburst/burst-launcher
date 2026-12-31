@@ -2,7 +2,7 @@
     "mode": "kit",
     "kit": "PROJECT BURST",
     "edition": "BURST",
-    "version": "0.4.6",
+    "version": "0.4.7",
     "launcher": {
         "commit": "87de97958bca"
     },
