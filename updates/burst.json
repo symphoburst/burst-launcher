@@ -1,14 +1,14 @@
 {
   "form": 1,
   "edition": "BURST",
-  "number": 1,
+  "number": 2,
   "date": "2026-12-31",
-  "notes": "First public BURST release. Install the launcher, then use Setup to get the plugin, save tools, and English pack. The Language Pack Editor is optional.",
+  "notes": "Fixes English story scenes getting stuck on the loading screen or switching to Japanese, including EV51. If a scene was already affected, close the game and reinstall the English pack from the Language page after updating.",
   "page": "https://github.com/symphoburst/burst-launcher/releases/latest",
   "launcher": {
-    "version": "0.4.6",
-    "url": "https://github.com/symphoburst/burst-launcher/releases/download/v0.4.6/launcher-0.4.6.zip",
-    "sha256": "c4f7797cbdd2b7c6fb2ee38b489a401146c5448193cbde28f50dc0346c4cfd29",
+    "version": "0.4.7",
+    "url": "https://github.com/symphoburst/burst-launcher/releases/download/v0.4.7/launcher-0.4.7.zip",
+    "sha256": "7e38bb65aab88ed5e4e584413b9c4e2b31eef8b41e862a2d6947b1c61ca07470",
     "size": 137093
   },
   "modules": [
@@ -22,11 +22,11 @@
     },
     {
       "id": "plugin-90",
-      "version": "9.0.0-homebrew.9",
+      "version": "9.0.0-homebrew.10",
       "title": "BURST: plugin, BepInEx and the English builder",
-      "url": "https://github.com/symphoburst/burst-plugin/releases/download/v9.0.0-homebrew.9/plugin-90-9.0.0-homebrew.9.zip",
-      "sha256": "478d8a43d78fb25711343c1e71d8ccd2e494e6425e5b515dd19a8c86dd41a6b3",
-      "size": 35431184
+      "url": "https://github.com/symphoburst/burst-plugin/releases/download/v9.0.0-homebrew.10/plugin-90-9.0.0-homebrew.10.zip",
+      "sha256": "30a1208e4d1a13dc430b93abbe0a1b74ad4ba84f933de2d0001eb5469be26b94",
+      "size": 35431181
     },
     {
       "id": "xdu-lang-en",
