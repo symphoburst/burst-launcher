@@ -1,9 +1,9 @@
 {
   "form": 1,
   "edition": "BURST",
-  "number": 2,
+  "number": 3,
   "date": "2026-12-31",
-  "notes": "Fixes English story scenes getting stuck on the loading screen or switching to Japanese, including EV51. If a scene was already affected, close the game and reinstall the English pack from the Language page after updating.",
+  "notes": "Click or drag the scrollbar in Collection and Favorites to jump through cards and outfits. Unlock Everything now adds missing evolution artwork while keeping existing cards and decks. For an older save, make an unlocked copy. The English pack adds 110 lines of dialogue across five battle timelines.",
   "page": "https://github.com/symphoburst/burst-launcher/releases/latest",
   "launcher": {
     "version": "0.4.7",
@@ -14,27 +14,27 @@
   "modules": [
     {
       "id": "save-data",
-      "version": "0.4.8-burst",
+      "version": "0.4.9-burst",
       "title": "Saves and game-data sets (save import, database texts)",
-      "url": "https://github.com/symphoburst/burst-save-data/releases/download/v0.4.8/save-data-0.4.8-burst.zip",
-      "sha256": "44c34f324006f360a926058ee0857b645df0b0899f6cccd0b03be891df3c3dad",
-      "size": 45206
+      "url": "https://github.com/symphoburst/burst-save-data/releases/download/v0.4.9/save-data-0.4.9-burst.zip",
+      "sha256": "aee65021ea190833eefcab2fcb03f52ba2eacd188f434539935b5b4bf7110a02",
+      "size": 45619
     },
     {
       "id": "plugin-90",
-      "version": "9.0.0-homebrew.10",
+      "version": "9.0.0-homebrew.11",
       "title": "BURST: plugin, BepInEx and the English builder",
-      "url": "https://github.com/symphoburst/burst-plugin/releases/download/v9.0.0-homebrew.10/plugin-90-9.0.0-homebrew.10.zip",
-      "sha256": "30a1208e4d1a13dc430b93abbe0a1b74ad4ba84f933de2d0001eb5469be26b94",
-      "size": 35431181
+      "url": "https://github.com/symphoburst/burst-plugin/releases/download/v9.0.0-homebrew.11/plugin-90-9.0.0-homebrew.11.zip",
+      "sha256": "303b015a58ea21d54b20528cb201cdd421a60082e97029c64d819e8f4e285d37",
+      "size": 35433747
     },
     {
       "id": "xdu-lang-en",
-      "version": "0.1.11",
+      "version": "0.1.12",
       "title": "English language pack (en): official, fan and reviewed subtitle translations",
-      "url": "https://github.com/symphoburst/burst-language-en/releases/download/v0.1.11/xdu-lang-en-0.1.11.zip",
-      "sha256": "27711600b2b16ed108f9d8cbf8efbec3b53d268cdb480f3d446ae743dcdabf3f",
-      "size": 5930015
+      "url": "https://github.com/symphoburst/burst-language-en/releases/download/v0.1.12/xdu-lang-en-0.1.12.zip",
+      "sha256": "4e3e07d51a40361c39c36c6cd72a9d064856e191645e2bbd09d651d162a796a7",
+      "size": 5938530
     },
     {
       "id": "burst-editor",
