@@ -1,6 +1,6 @@
 {
     "id": "launcher",
-    "version": "0.4.7",
+    "version": "0.4.8",
     "edition": "BURST",
     "top": {
         "LICENSE.txt": "4e601b4b881e6e028f408379159992ae651591d72821c4a75a6a44d693a13cba",

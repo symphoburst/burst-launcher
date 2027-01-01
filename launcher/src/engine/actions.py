@@ -1,7 +1,7 @@
 ""
 import os
 
-from . import alone, custom, editor, game, icon, intake, lines, options, ownupdate, packinstall, packmake, packs, procs, pyenv, quick, saves, setup, shortcuts, status, update, updateinstall
+from . import alone, custom, dialogue, editor, fonts, game, icon, intake, lines, options, ownupdate, packinstall, packmake, packs, procs, pyenv, quick, saves, setup, shortcuts, status, update, updateinstall
 from .base import ActionError, read_text, same_text
 from .player import SETTING_DEFAULTS, SWITCHES
 
@@ -29,11 +29,17 @@ def play_overview(ctx, args, log):
 
 
 def settings_get(ctx, args, log):
-    return {"name": args.get("name"), "value": ctx.player.setting(args.get("name"))}
+    name = args.get("name")
+    return {"name": name, "value": dialogue.read(ctx)[name] if name in dialogue.KEYS else ctx.player.setting(name)}
 
 
 def settings_set(ctx, args, log):
     name, value = args.get("name"), args.get("value")
+    if name in dialogue.KEYS:
+
+        with alone.kit(ctx):
+            dialogue.change(ctx, name, value)
+            return settings_get(ctx, args, log)
     if name not in SETTING_DEFAULTS:
         raise ActionError("bad setting name '%s'" % name)
     if name in SWITCHES:
@@ -47,8 +53,13 @@ def settings_set(ctx, args, log):
 
 def settings_all(ctx, args, log):
     ""
-    return dict({k: ctx.player.setting(k) for k in SETTING_DEFAULTS},
-                sizes=options.sizes(), game=options.overview(ctx))
+    r = dict({k: ctx.player.setting(k) for k in SETTING_DEFAULTS}, **dialogue.read(ctx), dialogue=dialogue.state(ctx))
+    usable = fonts.game_fonts()
+    for k in ("storyFont", "battleFont"):
+        r[k] = fonts.find(r[k], usable) or r[k]
+    previews = {k: {"windows": usable[k]["windows"], "japanese": usable[k]["japanese"]}
+                for k in sorted(usable, key=str.casefold)}
+    return dict(r, mixedSample=fonts.MIXED_SAMPLE, fonts=previews, sizes=options.sizes(), game=options.overview(ctx))
 
 
 def options_set(ctx, args, log):

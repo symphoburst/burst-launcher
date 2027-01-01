@@ -2,9 +2,9 @@
     "mode": "kit",
     "kit": "PROJECT BURST",
     "edition": "BURST",
-    "version": "0.4.7",
+    "version": "0.4.8",
     "launcher": {
-        "commit": "87de97958bca"
+        "commit": "1180dc160935"
     },
     "python": {
         "min": "3.12"

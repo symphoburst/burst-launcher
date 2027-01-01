@@ -9,7 +9,7 @@ import subprocess
 import time
 import winreg
 
-from . import alone, custom, intake, options, packs, procs, savedata, saves, setup
+from . import alone, custom, dialogue, intake, options, packs, procs, savedata, saves, setup
 from .base import ActionError, read_json
 from .lines import line_status
 from .options import CULTURES
@@ -166,6 +166,8 @@ def _start(ctx, copy, language, log, started):
             note(updated)
         setup.update_settings(ctx, copy, english)
         note("line settings written: assets %s, English %s" % ("; ".join(ctx.player.asset_folders), english or "(no pack)"))
+        if dialogue.supported(copy):
+            dialogue.warn(ctx, note)
     else:
         _registry_language(ctx, copy, language)
         note("language set: %s" % language)
@@ -173,6 +175,8 @@ def _start(ctx, copy, language, log, started):
         switches = custom.prepare(ctx, copy, note)
     except (ActionError, OSError) as e:
         return refuse("a custom module could not be made ready (Modules page: switch it off or add it again): %s" % e)
+    switches["SGXD_CHAPTER_CREDITS"] = str(int(bool(ctx.player.setting("chapterCredits"))))
+    switches["SGXD_TAP_SPARKLES"] = str(int(bool(ctx.player.setting("tapSparkles"))))
     switches["SGXD_RADIO"] = str(int(bool(ctx.player.setting("radio"))))
     os.makedirs(ctx.log_dir, exist_ok=True)
     s = _new_state(copy.id)

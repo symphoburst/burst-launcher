@@ -9,6 +9,7 @@ import widgets
 class SettingsPage(tk.Frame):
     ""
 
+
     title = "Settings"
     MODES = (("", "As the game was left"), ("window", "Window"), ("fullscreen", "Full screen"))
 
@@ -22,6 +23,7 @@ class SettingsPage(tk.Frame):
         self.scroll = widgets.ScrollFrame(self)
         self.scroll.grid(row=2, column=0, sticky="nsew", padx=(32, 12), pady=(18, 12))
         self.vars, self.toggles, self.boxes = {}, {}, {}
+        self.dialogue = ""
         self.game, self.running = {}, False
         self.controls = {}
         self.option_vars = {}
@@ -33,6 +35,26 @@ class SettingsPage(tk.Frame):
 
         i = self._card("Extras")
         self._switch(i, 1, "radio", "Radio screen", "Shows the radio screen in the game.")
+
+        self._switch(i, 3, "tapSparkles", "Tap sparkles", "Shows sparkles when you click or drag in the game.")
+
+        self._switch(i, 5, "chapterCredits", "Translator credits at chapter start",
+                     "Shows the credits watermark in English stories. Takes effect on the next launch.")
+
+        i = self.fonts_card = self._card("Story dialogue")
+        self._switch(i, 1, "shareStoryFont", "Use story settings for battle cutscenes",
+                     "Original keeps each dialogue window's own font or size. Long lines may shrink to fit.")
+        sizes = ["Original"] + [str(n) for n in range(12, 49)]
+        self.samples, self.usable = {}, {}
+        for prefix, label, row in (("story", "Story", 3), ("battle", "Battle", 6)):
+            self._combo(i, row, prefix + "Font", label + " font", ["Original"])
+            self._combo(i, row + 1, prefix + "Size", label + " size", sizes)
+            self.samples[prefix] = self._samples(i, row + 2)
+        self.reset_btn = tk.Button(i, text="Reset dialogue defaults", command=self._reset_fonts)
+        self.reset_btn.grid(row=9, column=0, sticky="w")
+        self._hint(i, 10, "The preview is an approximation: the game wraps, spaces and shrinks lines itself, and Original looks different there. The lists show the fonts the game can use. To add one, right-click the font file in Windows "
+                          "and choose \u201cInstall for all users\u201d, then open this page again.")
+        self.fonts_note = self._hint(i, 11, "")
 
         i = self._card("Game options")
         self.edition_var = tk.StringVar()
@@ -58,6 +80,15 @@ class SettingsPage(tk.Frame):
         h.grid(row=row, column=0, columnspan=2, sticky="w", padx=(indent, 0), pady=(0, 8))
         return h
 
+    def _samples(self, parent, row):
+        ""
+        box = tk.Frame(parent, bg=theme.PANEL)
+        box.grid(row=row, column=0, columnspan=2, sticky="w", pady=(0, 8))
+        r = {}
+        for part in ("short", "long", "note", "japanese"):
+            r[part] = tk.Label(box, font=self.app.fonts.small, bg=theme.PANEL, fg=theme.MUTED, anchor="w", justify="left", wraplength=640)
+        return r
+
     def _switch(self, parent, row, key, text, hint):
         self.vars[key] = v = tk.BooleanVar()
         self.toggles[key] = theme.Toggle(parent, text, v, lambda: self._set(key), self.app.fonts.bold)
@@ -79,6 +110,52 @@ class SettingsPage(tk.Frame):
         w.bind("<MouseWheel>", wheel)
         return w
 
+    def _preview(self):
+        shared, locked = self.vars["shareStoryFont"].get(), bool(self.dialogue)
+        for key in ("storyFont", "storySize", "battleFont", "battleSize"):
+            self.boxes[key].configure(state="disabled" if locked or shared and key.startswith("battle") else "readonly")
+        self.toggles["shareStoryFont"].enable(not locked)
+        self.reset_btn.configure(state="disabled" if locked else "normal")
+        self.fonts_note.configure(text={"running": "The game is running: close it first to change these.",
+                                        "setup": "Set up PROJECT BURST first (Setup page)."}.get(self.dialogue, ""))
+        small = self.app.fonts.small
+        for prefix, sample in self.samples.items():
+            for part in sample.values():
+                part.pack_forget()
+                part.configure(text="", font=small, fg=theme.MUTED)
+            sample["note"].pack(anchor="w")
+            family, size = self.vars[prefix + "Font"].get(), self.vars[prefix + "Size"].get()
+            if prefix == "battle" and shared:
+                sample["note"].configure(text="Uses the story settings.")
+                continue
+            if family != "Original" and family not in self.usable:
+                sample["note"].configure(fg=theme.WARN,
+                                 text="\u201c%s\u201d is not available to the game (removed, or not installed for all users). "
+                                      "The original font is used until you choose another." % family)
+                continue
+            for part in sample.values():
+                part.pack_forget()
+                part.pack(anchor="w")
+
+            half = .55 * self.winfo_fpixels("1i") / 96
+            normal, width = (32, 1150) if prefix == "story" else (30, 1000)
+            pixels = -round((normal if size == "Original" else int(size)) * half)
+            about = self.usable.get(family)
+            shown = (about["windows"] if about else "Segoe UI", pixels)
+            whole = bool(about and about["japanese"])
+            sample["short"].configure(font=shown, text="Ready? Let’s go!")
+            sample["long"].configure(font=shown, wraplength=round(width * half),
+                                     text="We’ll meet at the café on the corner, even if the last train has already left — and this time, "
+                                          "nobody goes home before everyone has heard the whole story, all right?")
+            sample["note"].configure(text="Japanese and mixed lines" + (
+                ":" if whole or not about else " (a character is missing, so this whole sample uses the original font):"))
+            sample["japanese"].configure(font=shown if whole else ("Yu Gothic UI", pixels), text=self.mixed_sample)
+
+    def _reset_fonts(self):
+        for key in ("storyFont", "storySize", "battleFont", "battleSize", "shareStoryFont"):
+            self.vars[key].set(True if key == "shareStoryFont" else "Original")
+            self._set(key)
+
 
     def on_show(self):
         self.app.worker.call("settings.all", done=self._loaded, fail=lambda e: self.app.log_line("settings: %s" % e))
@@ -90,6 +167,15 @@ class SettingsPage(tk.Frame):
         self.vars["screenMode"].set(dict(self.MODES).get(r["screenMode"], left))
         for k in self.toggles:
             self.vars[k].set(bool(r[k]))
+        self.usable, self.dialogue = r["fonts"], r["dialogue"]
+        self.mixed_sample = r["mixedSample"]
+        if self.dialogue == "none":
+            self.fonts_card.master.pack_forget()
+        for key in ("storyFont", "battleFont"):
+            self.boxes[key].configure(values=["Original"] + list(self.usable))
+        for key in ("storyFont", "storySize", "battleFont", "battleSize"):
+            self.vars[key].set(r[key] or "Original")
+        self._preview()
         self.game = {e["edition"]: e for e in r["game"]["editions"]}
         self.running = r["game"]["running"]
         names = list(self.game)
@@ -143,7 +229,13 @@ class SettingsPage(tk.Frame):
 
     def _set(self, key):
         v = self.vars[key].get()
-        if key == "screenMode":
+        if key in ("storyFont", "battleFont", "storySize", "battleSize", "shareStoryFont"):
+            self._preview()
+            if key.endswith("Size"):
+                v = 0 if v == "Original" else int(v)
+            elif v == "Original":
+                v = ""
+        elif key == "screenMode":
             v = next(k for k, t in self.MODES if t == v)
         elif key == "windowSize":
             v = "" if v == self.MODES[0][1] else v

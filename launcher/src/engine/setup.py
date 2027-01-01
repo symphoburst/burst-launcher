@@ -376,17 +376,24 @@ def set_ini(lines, section, key, value):
     return out
 
 
+def read_settings(path):
+    with open(path, encoding="utf-8-sig", errors="replace") as f:
+        return f.read().splitlines()
+
+
+def change_settings(path, entries):
+    ""
+    lines = read_settings(path) if os.path.exists(path) else []
+    for entry in entries:
+        lines = set_ini(lines, *entry)
+    with open(path, "w", encoding="utf-8", newline="\r\n") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def update_settings(ctx, line, english):
     ""
-    p = os.path.join(line.root, SETTINGS)
-    lines = []
-    if os.path.exists(p):
-        with open(p, encoding="utf-8-sig", errors="replace") as f:
-            lines = f.read().splitlines()
-    lines = set_ini(lines, "Assets", "Folders", ";".join(ctx.player.asset_folders))
-    lines = set_ini(lines, "Language", "EnglishFolder", english or "")
-    with open(p, "w", encoding="utf-8", newline="\r\n") as f:
-        f.write("\n".join(lines) + "\n")
+    entries = [("Assets", "Folders", ";".join(ctx.player.asset_folders)), ("Language", "EnglishFolder", english or "")]
+    change_settings(os.path.join(line.root, SETTINGS), entries)
 
 
 

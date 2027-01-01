@@ -8,8 +8,8 @@ from . import alone, files
 from .base import ActionError, read_json
 
 
-SWITCHES = ("radio",)
-SETTING_DEFAULTS = {"radio": False, "screenMode": "", "windowSize": ""}
+SWITCHES = ("radio", "tapSparkles", "chapterCredits")
+SETTING_DEFAULTS = {"radio": False, "chapterCredits": True, "tapSparkles": True, "screenMode": "", "windowSize": ""}
 
 
 class Player:
