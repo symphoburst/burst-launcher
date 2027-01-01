@@ -1,40 +1,40 @@
 {
   "form": 1,
   "edition": "BURST",
-  "number": 3,
-  "date": "2026-12-31",
-  "notes": "Click or drag the scrollbar in Collection and Favorites to jump through cards and outfits. Unlock Everything now adds missing evolution artwork while keeping existing cards and decks. For an older save, make an unlocked copy. The English pack adds 110 lines of dialogue across five battle timelines.",
+  "number": 4,
+  "date": "2027-01-01",
+  "notes": "Choose story and battle dialogue fonts and sizes in Settings or MENU > FONTS. Improved long lines, speaker names and battle subtitles. Added tap sparkle and chapter credit settings and CLOSE on Home.",
   "page": "https://github.com/symphoburst/burst-launcher/releases/latest",
   "launcher": {
-    "version": "0.4.7",
-    "url": "https://github.com/symphoburst/burst-launcher/releases/download/v0.4.7/launcher-0.4.7.zip",
-    "sha256": "7e38bb65aab88ed5e4e584413b9c4e2b31eef8b41e862a2d6947b1c61ca07470",
-    "size": 137093
+    "version": "0.4.8",
+    "url": "https://github.com/symphoburst/burst-launcher/releases/download/v0.4.8/launcher-0.4.8.zip",
+    "sha256": "b643b7e77462a5aa49b154289d9129e9547533e80efe0c43658b383059193b84",
+    "size": 141997
   },
   "modules": [
     {
       "id": "save-data",
-      "version": "0.4.9-burst",
+      "version": "0.4.10-burst",
       "title": "Saves and game-data sets (save import, database texts)",
-      "url": "https://github.com/symphoburst/burst-save-data/releases/download/v0.4.9/save-data-0.4.9-burst.zip",
-      "sha256": "aee65021ea190833eefcab2fcb03f52ba2eacd188f434539935b5b4bf7110a02",
-      "size": 45619
+      "url": "https://github.com/symphoburst/burst-save-data/releases/download/v0.4.10/save-data-0.4.10-burst.zip",
+      "sha256": "0451a03ab4d2b5e42edffc67a48005b307c2575d30db971ee45fba66d932fa97",
+      "size": 45623
     },
     {
       "id": "plugin-90",
-      "version": "9.0.0-homebrew.11",
+      "version": "9.0.0-homebrew.12",
       "title": "BURST: plugin, BepInEx and the English builder",
-      "url": "https://github.com/symphoburst/burst-plugin/releases/download/v9.0.0-homebrew.11/plugin-90-9.0.0-homebrew.11.zip",
-      "sha256": "303b015a58ea21d54b20528cb201cdd421a60082e97029c64d819e8f4e285d37",
-      "size": 35433747
+      "url": "https://github.com/symphoburst/burst-plugin/releases/download/v9.0.0-homebrew.12/plugin-90-9.0.0-homebrew.12.zip",
+      "sha256": "c918c754401410f5d34bc814232ef7038ad52417da4789bb76245f5f33850d51",
+      "size": 35457019
     },
     {
       "id": "xdu-lang-en",
-      "version": "0.1.12",
+      "version": "0.1.13",
       "title": "English language pack (en): official, fan and reviewed subtitle translations",
-      "url": "https://github.com/symphoburst/burst-language-en/releases/download/v0.1.12/xdu-lang-en-0.1.12.zip",
-      "sha256": "4e3e07d51a40361c39c36c6cd72a9d064856e191645e2bbd09d651d162a796a7",
-      "size": 5938530
+      "url": "https://github.com/symphoburst/burst-language-en/releases/download/v0.1.13/xdu-lang-en-0.1.13.zip",
+      "sha256": "884849a3cdb2a6987b56461ddf6645cf1a8b1938f8e41fa9b7d44b3c4079a73d",
+      "size": 5945458
     },
     {
       "id": "burst-editor",
